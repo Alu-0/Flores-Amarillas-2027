@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10170f">
+<meta name="description" content="Una sorpresa llena de flores amarillas para Andrea.">
+<title>Flores Amarillas Andrea ❤️</title>
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+<script src="assets/js/music.js" defer></script>
+<script src="assets/js/flowers.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="petal-atmosphere" id="petalAtmosphere" aria-hidden="true"></div>
+<div class="floral-decor floral-decor-left" aria-hidden="true">✧</div>
+<div class="floral-decor floral-decor-right" aria-hidden="true">✦</div>
+<main class="experience">
+<section class="intro" id="inicio" aria-labelledby="main-title">
+<div class="title-ornament" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span></div>
+<p class="eyebrow">UNA PEQUEÑA SORPRESA PARA TI</p>
+<h1 id="main-title">Para mi <span>persona favorita</span></h1>
+<p class="intro-copy">Hay detalles que florecen en el corazón y se quedan ahí para siempre.</p>
+<button class="primary-button" id="revealButton" type="button">Descubre tu sorpresa <span aria-hidden="true">✿</span></button>
+</section>
+<section class="garden" id="jardin" aria-label="Jardín de flores amarillas" hidden>
+<div class="garden-heading">
+<div class="title-ornament" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span></div>
+<p class="eyebrow">CON TODO MI CARIÑO</p>
+<h2>Un jardín para ti, Andrea</h2>
+<p class="garden-copy">Que nunca te falten motivos para sonreír mi niña ♡</p>
+</div>
+<div class="flower-field" id="flowerField" aria-hidden="true"></div>
+<div class="dedication">
+<span class="dedication-flower" aria-hidden="true">✿</span>
+<p>Como estas flores, mi cariño por ti siempre busca la manera de florecer.</p>
+<span class="signature">Con amor, Alonso ♡</span>
+</div>
+<button class="back-button" id="backButton" type="button"><span aria-hidden="true">✿</span> Volver al inicio</button> 
+</section>
+</main>
+<button class="music-button" id="musicButton" type="button" aria-label="Reproducir música" aria-pressed="false">
+<span class="music-flower" aria-hidden="true">✿</span>
+<span class="music-state" id="musicState">♫</span>
+</button>
+<audio id="backgroundMusic" src="assets/audio/floricienta.mp3" loop preload="metadata"></audio>
+<div class="toast" id="musicToast" role="status" aria-live="polite"></div>
+</body>
+</html>

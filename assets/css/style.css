@@ -1,0 +1,55 @@
+:root{color-scheme:dark;--background:#10170f;--surface:#182117;--text:#f8f4e8;--muted:#c1c5b5;--gold:#f5cf58;--gold-light:#ffe99a;--green:#78936b;--font-body:"DM Sans",sans-serif;--font-display:"Playfair Display",serif}
+*{box-sizing:border-box}
+html{min-width:320px;scroll-behavior:smooth}
+body{min-height:100vh;margin:0;overflow-x:hidden;background:radial-gradient(ellipse at 50% 80%,#26351d 0%,var(--background) 58%);color:var(--text);font-family:var(--font-body)}
+button{font:inherit}
+.ambient{position:fixed;z-index:0;width:24rem;height:24rem;border-radius:50%;filter:blur(100px);opacity:.12;pointer-events:none}
+.ambient-one{top:-12rem;left:-8rem;background:#d9b33d}
+.ambient-two{right:-12rem;bottom:-14rem;background:#79a65f}
+.experience{position:relative;z-index:1;display:grid;min-height:100svh;place-items:center;padding:4rem 1.5rem}
+.intro{width:min(100%,760px);text-align:center;animation:appear 1s ease both}
+.eyebrow{margin:0 0 1.3rem;color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.28em}
+h1,h2{margin:0;font-family:var(--font-display);font-weight:500;line-height:1.15}
+h1{font-size:clamp(2.8rem,8vw,6.2rem)}
+h1 span{display:block;color:var(--gold-light);font-style:italic}
+.intro-copy,.garden-copy{max-width:36rem;margin:1.5rem auto 2rem;color:var(--muted);font-size:clamp(.95rem,2vw,1.1rem);line-height:1.8}
+.primary-button{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 1.5rem;border:1px solid rgba(255,233,154,.55);border-radius:999px;background:linear-gradient(135deg,#f5d66e,#dcae35);box-shadow:0 10px 35px #d7ad3530;color:#263018;font-weight:700;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.primary-button:hover{transform:translateY(-3px);box-shadow:0 14px 40px #d7ad3550}
+.primary-button span{font-size:1.25rem}
+.garden{width:min(100%,1100px);padding:2rem 0;text-align:center;animation:appear .9s ease both}
+.garden[hidden]{display:none}
+.garden-heading h2{font-size:clamp(2.2rem,6vw,4rem)}
+.garden-copy{margin:1rem auto 0}
+.flower-field{position:relative;display:flex;width:100%;height:clamp(300px,48vw,510px);align-items:flex-end;justify-content:center;gap:clamp(0px,.55vw,7px);overflow:hidden;padding:2rem .3rem 0;isolation:isolate;mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 100%)}
+.flower{position:relative;z-index:1;flex:1 1 0;min-width:0;max-width:64px;height:var(--height);transform:scale(var(--scale));transform-origin:bottom center;animation:stemSway var(--sway-duration) ease-in-out var(--sway-delay) infinite alternate}
+.flower-head{position:absolute;top:0;left:50%;z-index:2;width:clamp(43px,7vw,82px);aspect-ratio:1;transform:translateX(-50%);animation:bloomSway 4.8s ease-in-out var(--bloom-delay) infinite alternate}
+.flower-petal{position:absolute;top:0;left:50%;width:23%;height:52%;border-radius:70% 70% 48% 48%;background:linear-gradient(90deg,#e9a91e 0%,#ffdc42 38%,#fff18a 72%,#e9ad22 100%);box-shadow:0 1px 5px #b7791760;transform:translateX(-50%) rotate(var(--angle));transform-origin:50% 96%;animation:petalFlutter 2.8s ease-in-out var(--petal-delay) infinite alternate}
+.flower-petal:nth-child(3n){filter:brightness(1.12)}
+.flower-petal:nth-child(3n + 1){height:48%}
+.flower-center{position:absolute;top:50%;left:50%;z-index:3;width:36%;aspect-ratio:1;border:3px dotted #a66a22;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a56a29,#583315 72%);box-shadow:0 0 12px #ffcf3c65;transform:translate(-50%,-50%)}
+.flower-stem{position:absolute;top:13%;bottom:0;left:calc(50% - 2px);width:4px;border-radius:10px;background:linear-gradient(90deg,#35572e,#9cbd61 48%,#42652e);box-shadow:2px 0 5px #142b14}
+.flower-leaf{position:absolute;top:49%;left:50%;width:46%;height:10%;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#b2d16d,#4f873d 70%);transform:rotate(-28deg);transform-origin:left center;animation:leafSway 3.8s ease-in-out infinite alternate}
+.flower-leaf.second{top:68%;left:4%;transform:rotate(205deg) scale(.8);animation-delay:-1.4s}
+.flower:nth-child(3n){z-index:0}
+.flower:nth-child(4n){filter:saturate(1.12) brightness(.9)}
+.drifting-petals{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.drifting-petal{position:absolute;top:-20px;left:var(--left);width:var(--size);height:calc(var(--size)*1.55);border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#fff08b,#e7a91e);opacity:0;filter:drop-shadow(0 0 5px #ffdb4b);animation:petalDrift var(--duration) linear var(--delay) infinite}
+.dedication{max-width:540px;margin:2.5rem auto 0;padding:1.7rem 1.5rem;border:1px solid #f5cf5830;border-radius:1.2rem;background:#ffffff08;backdrop-filter:blur(8px)}
+.dedication-flower{color:var(--gold);font-size:2rem}
+.dedication p{margin:.7rem 0 1rem;color:#eee9d8;font-family:var(--font-display);font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.55}
+.signature{color:var(--gold-light);font-size:.85rem;letter-spacing:.08em}
+.music-button{position:fixed;right:1.5rem;bottom:1.5rem;z-index:5;display:grid;width:64px;height:64px;place-items:center;border:1px solid #ffe99a;border-radius:50%;background:linear-gradient(145deg,#ffe99a,#d8a92e);box-shadow:0 0 0 6px #f5cf5812,0 8px 30px #0008;color:#283018;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.music-button:hover{transform:scale(1.08);box-shadow:0 0 0 9px #f5cf5820,0 10px 35px #0009}
+.music-flower{font-size:2.2rem;line-height:1}
+.music-state{position:absolute;right:-2px;bottom:-2px;display:grid;width:24px;height:24px;place-items:center;border:2px solid var(--background);border-radius:50%;background:#25351e;color:#fff;font-size:.7rem}
+.music-button.is-playing .music-flower{animation:flowerSpin 8s linear infinite}
+.toast{position:fixed;right:1.5rem;bottom:6.7rem;z-index:5;max-width:250px;padding:.7rem 1rem;border:1px solid #f5cf5840;border-radius:.8rem;background:#1b2619;color:var(--text);font-size:.8rem;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.toast.is-visible{opacity:1;transform:translateY(0)}
+@keyframes appear{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes stemSway{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes bloomSway{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes petalFlutter{from{scale:1 .94}to{scale:1.06 1.04}}
+@keyframes leafSway{from{rotate:-5deg}to{rotate:7deg}}
+@keyframes petalDrift{0%{opacity:0;transform:translate3d(0,-20px,0) rotate(0)}10%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate3d(90px,540px,0) rotate(640deg)}}
+@keyframes flowerSpin{to{rotate:360deg}}
+.petal-atmosphere{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}.ambient,.floral-decor{pointer-events:none}.floral-decor{position:fixed;z-index:0;color:#f5cf58;opacity:.3;text-shadow:0 0 18px #ffe99a;animation:decorGlow 3.5s ease-in-out infinite alternate}.floral-decor-left{top:27%;left:5%;font-size:2.8rem}.floral-decor-right{right:6%;top:62%;font-size:3.4rem;animation-delay:-1.7s}.title-ornament{display:flex;align-items:center;justify-content:center;gap:1.1rem;margin:0 auto 1.4rem;color:var(--gold);font-size:1.25rem;letter-spacing:.2em;text-shadow:0 0 12px #ffe99a88}.title-ornament span:nth-child(2){font-size:1.7rem;animation:ornamentPulse 2.4s ease-in-out infinite}.title-ornament span:first-child,.title-ornament span:last-child{animation:ornamentPulse 2.4s ease-in-out infinite alternate}.title-ornament span:last-child{animation-delay:-1.2s}.back-button{display:inline-flex;align-items:center;justify-content:center;gap:.65rem;margin:1.5rem auto 0;padding:.85rem 1.3rem;border:1px solid #f5cf5880;border-radius:999px;background:#182117cc;color:var(--gold-light);font-weight:600;cursor:pointer;box-shadow:0 8px 28px #0005;backdrop-filter:blur(10px);transition:transform .25s,background .25s,box-shadow .25s}.back-button:hover{transform:translateY(-3px);background:#2b3a22;box-shadow:0 10px 30px #d7ad3530}.back-button span{font-size:1.2rem}.ambient-petal{position:absolute;top:-2rem;left:var(--left);width:var(--size);height:calc(var(--size)*1.5);border-radius:85% 10% 85% 10%;background:linear-gradient(145deg,#fff2a6 0%,#f5cf58 48%,#d99b24 100%);opacity:0;filter:drop-shadow(0 0 7px #f5cf5870);animation:ambientFall var(--duration) linear var(--delay) infinite}.ambient-petal:nth-child(3n){border-radius:70% 20% 70% 20%;background:linear-gradient(145deg,#fff7c7,#e9b735)}.ambient-petal:nth-child(4n){width:calc(var(--size)*.7);height:calc(var(--size)*1.1);filter:blur(.4px) drop-shadow(0 0 5px #f5cf5860)}@keyframes ambientFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0deg)}9%{opacity:.75}78%{opacity:.65}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(620deg)}}@keyframes decorGlow{from{opacity:.18;transform:rotate(-8deg) scale(.9)}to{opacity:.5;transform:rotate(8deg) scale(1.08)}}@keyframes ornamentPulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
